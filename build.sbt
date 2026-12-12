@@ -130,7 +130,7 @@ lazy val plugin = (projectMatrix in file("plugin"))
       tlJdkRelease := Some(17),
       // sbt-protoc supplies protoc-bridge 0.10.0, which upstream tests with ScalaPB 0.11.21.
       libraryDependencies += scalaPbCompiler.exclude("com.thesamet.scalapb", "protoc-bridge_3"),
-      addSbtPlugin(sbtProtoc.withRevision("1.1.0-RC3")),
+      addSbtPlugin(sbtProtoc.withRevision("1.1.0")),
       scriptedDependencies := scriptedDependencies.dependsOn(Def.taskDyn(codegen.jvm(Scala3) / publishLocal)).value
     )
   )

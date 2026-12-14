@@ -19,6 +19,7 @@ inThisBuild(
   List(
     githubWorkflowBuildSbtStepPreamble := Seq(),
     scalaVersion := Scala3,
+    tlJdkRelease := Some(17),
     tlBaseVersion := "3.2",
     startYear := Some(2018),
     licenses := Seq(("MIT", url("https://github.com/typelevel/fs2-grpc/blob/master/LICENSE"))),
@@ -30,8 +31,7 @@ inThisBuild(
     )
   ) ++ List(
     githubWorkflowJavaVersions := Seq(
-      JavaSpec.temurin("17"),
-      JavaSpec.temurin("8")
+      JavaSpec.temurin("17")
     )
   ) ++ List(
     mimaBinaryIssueFilters ++= Seq(
@@ -55,13 +55,9 @@ inThisBuild(
   )
 )
 
-// sbt 2 and its Scala compiler require JDK 17. Keep the sbt 1 and library builds on JDK 8 as well.
-lazy val pluginProjects: Seq[ProjectReference] =
-  if (scala.util.Properties.isJavaAtLeast("17")) plugin.projectRefs else Seq(plugin.jvm(Scala212))
-
 lazy val projects =
   runtime.projectRefs ++ otel4sTrace.projectRefs ++ codegen.projectRefs ++ e2e.projectRefs ++ e2eOtel4s.projectRefs ++
-    pluginProjects ++ List(protocGen.agg.project)
+    plugin.projectRefs ++ List(protocGen.agg.project)
 
 lazy val root = (project in file("."))
   .enablePlugins(BuildInfoPlugin, NoPublishPlugin)
@@ -127,10 +123,8 @@ lazy val plugin = (projectMatrix in file("plugin"))
     scalaVersions = Seq(Sbt2Scala),
     settings = Seq(
       pluginCrossBuild / sbtVersion := "2.1.0",
-      tlJdkRelease := Some(17),
-      // sbt-protoc supplies protoc-bridge 0.10.0, which upstream tests with ScalaPB 0.11.21.
-      libraryDependencies += scalaPbCompiler.exclude("com.thesamet.scalapb", "protoc-bridge_3"),
-      addSbtPlugin(sbtProtoc.withRevision("1.1.0-RC3")),
+      libraryDependencies += scalaPbCompiler,
+      addSbtPlugin(sbtProtoc),
       scriptedDependencies := scriptedDependencies.dependsOn(Def.taskDyn(codegen.jvm(Scala3) / publishLocal)).value
     )
   )

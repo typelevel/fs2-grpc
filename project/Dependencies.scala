@@ -10,7 +10,7 @@ object Dependencies {
     val fs2 = "3.16.0"
     val catsEffect = "3.7.1"
     val ceMunit = "2.2.1"
-    val otel4s = "1.2.0"
+    val otel4s = "1.3.0"
 
     val sbtProtoc = "1.0.8"
 

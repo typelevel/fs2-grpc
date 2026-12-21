@@ -12,7 +12,7 @@ object Dependencies {
     val ceMunit = "2.2.1"
     val otel4s = "1.2.0"
 
-    val sbtProtoc = "1.0.8"
+    val sbtProtoc = "1.1.0"
 
   }
 

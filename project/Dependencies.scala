@@ -8,7 +8,7 @@ object Dependencies {
     val scalaPb = scalapb.compiler.Version.scalapbVersion
 
     val fs2 = "3.16.0"
-    val catsEffect = "3.7.1"
+    val catsEffect = "3.7.2"
     val ceMunit = "2.2.1"
     val otel4s = "1.2.0"
 
